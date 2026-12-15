@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisCore Infra &amp; Interiors | Pure Labour, Installation, Crane Logistics &amp; EHS Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0F172A',
+            slateCard: '#1E293B',
+            amberAccent: '#D97706',
+            amberHover: '#B45309',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle architectural grid background for hero and dark sections */
+    .arch-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D97706;
+    }
+    /* Clean Print Styles for Printable BOQ Sheet */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-boq-area, #printable-boq-area * {
+        visibility: visible;
+      }
+      #printable-boq-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-600/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">AEGISCORE</span>
+            <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Infra &bull; Interiors &bull; EHS</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+          <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+          <a href="#quote-builder" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+            Cost Estimator (₹)
+            <span id="nav-badge" class="hidden px-2 py-0.5 text-xs font-bold bg-amber-600 text-white rounded-full">0</span>
+          </a>
+          <a href="#compliance" class="hover:text-amber-400 transition-colors">Safety &amp; Compliance</a>
+          <a href="#projects" class="hover:text-amber-400 transition-colors">Sectors</a>
+          <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#quote-builder" class="hidden sm:inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-amber-600/20">
+            <span>Estimate Cost (₹)</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Services Directory (16)</a>
+      <a href="#quote-builder" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Live BOQ Cost Estimator (₹)</a>
+      <a href="#compliance" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Safety &amp; Statutory Compliance</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Execution Sectors</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Contact Mumbai HQ</a>
+      <div class="pt-2">
+        <a href="#quote-builder" class="block w-full text-center bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 rounded-xl">Calculate Project Cost Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-slate-900 text-white arch-grid overflow-hidden">
+    <!-- Decorative Radial Glow -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-medium text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            100% Labour, Installation &amp; Commissioning Only &bull; Client-Supplied Materials
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.15] tracking-tight text-white">
+            Pure <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Installation &amp; Erection</span> Excellence, Heavy Crane Fleet &amp; Zero-Harm EHS Deployment.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Zero material markup. You procure the materials; AegisCore delivers specialized installation crews, calibrated tools, testing &amp; commissioning, tower crane erection/rentals, 24/7 site ambulances, and PF/ESIC-compliant safety personnel.
+          </p>
+
+          <!-- Scope Division Highlight Box -->
+          <div class="p-4 rounded-2xl bg-slate-800/85 border border-amber-500/30 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+            <span class="font-bold text-amber-400 uppercase tracking-wider block mb-1">Clear Scope Split (Client-Supplied Material Model):</span>
+            <strong class="text-white">Client Supplies:</strong> Primary materials at floor level (glass, doors, tiles, lights, sanitaryware, paint, acoustic panels, speakers, CCTV, lightning arrestors).
+            <span class="mx-1 text-slate-600">|</span>
+            <strong class="text-emerald-400">AegisCore Provides:</strong> Skilled technicians, power tools/scaffolding, fixing, testing, commissioning, heavy cranes, ambulances &amp; statutory EHS supervision.
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-1">
+            <a href="#quote-builder" class="inline-flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold px-7 py-4 rounded-xl shadow-lg shadow-amber-600/25 transition-all text-base">
+              <span>Estimate Labour &amp; Service Cost (₹)</span>
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-7 py-4 rounded-xl transition-all text-base">
+              <span>Explore 16 Service Scopes</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Architectural Vertical Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Service-Only Execution Model</p>
+                <h2 class="font-display font-bold text-xl text-white mt-0.5">4 Pure-Execution Verticals</h2>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">Zero Material Markup</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 font-bold text-sm">01</div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Interior Installation &amp; Finishing Labour</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Glass fitting, door/window fixing, tile laying, paint application &amp; acoustic woodwork installation.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 font-bold text-sm">02</div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">MEP, AV, CCTV &amp; Earthing Commissioning</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">LED lighting &amp; wiring, sanitaryware fixing, speaker mounting, CCTV configuration &amp; lightning arrestor erection.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                <div class="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0 font-bold text-sm">03</div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Tower Crane Erection &amp; Fleet Rental</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Tower crane installation/dismantling, mobile crane rentals with operators &amp; 24/7 site ambulances.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 font-bold text-sm">04</div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Manpower, Safety Officers &amp; TPI Audits</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">PF/ESIC trade technicians, NEBOSH/ADIS safety officers &amp; statutory safety audit / TPI coordination.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Trust Metrics Strip -->
+      <div class="mt-16 pt-10 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400">8+ Years</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Infrastructure &amp; High-Rise Execution</p>
+        </div>
+        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">ISO 45001</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Zero-Harm EHS Compliance Protocol</p>
+        </div>
+        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">100% TPI</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">DISH-Certified Cranes &amp; Licensed Crew</p>
+        </div>
+        <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-5">
+          <p class="font-display font-extrabold text-2xl sm:text-3xl text-sky-400">Pan-India</p>
+          <p class="text-sm text-slate-300 font-medium mt-1">Headquartered in Mumbai / Navi Mumbai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorized Service Showcase Section -->
+  <section id="services" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Pure Labour, Installation &amp; Deployment Rates</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Installation, Commissioning, Fleet &amp; EHS Services</h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          All rates below are <strong class="text-slate-900">Service / Labour-Only (Client-Supplied Materials)</strong>. Click <strong class="text-slate-900">"+ Add to Cost Estimator"</strong> on any capability to build your live INR (₹) BOQ.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="Service Verticals">
+        <button data-filter="all" class="filter-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white shadow-md">
+          All Services (16)
+        </button>
+        <button data-filter="interior" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+          Interior Installation (5)
+        </button>
+        <button data-filter="mep" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+          MEP, AV &amp; Security (5)
+        </button>
+        <button data-filter="logistics" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+          Cranes &amp; Ambulance (3)
+        </button>
+        <button data-filter="safety" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
+          Manpower &amp; EHS (3)
+        </button>
+      </div>
+
+      <!-- Service Cards Grid (Populated via JS for clean state sync with Cost Estimator) -->
+      <div id="services-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive BOQ & Project Cost Estimator Section -->
+  <section id="quote-builder" class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-slate-900 text-amber-400 text-xs font-bold uppercase tracking-wider">Labour &amp; Service BOQ Calculator (Client-Supplied Materials)</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">Interactive Installation &amp; Deployment Cost Estimator</h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">
+            Select execution finish tiers, quantities, site condition factors, and deployment durations to calculate pure labour, erection, rental, and EHS costs in Indian Rupees (₹).
+          </p>
+        </div>
+
+        <!-- Quick Preset Templates -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Load Preset:</span>
+          <button type="button" onclick="applyPreset('office')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 text-xs font-semibold border border-slate-200 transition-colors">
+            Office Fit-Out Labour BOQ
+          </button>
+          <button type="button" onclick="applyPreset('highrise')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 text-xs font-semibold border border-slate-200 transition-colors">
+            High-Rise Crane &amp; EHS Package
+          </button>
+          <button type="button" onclick="applyPreset('industrial')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-900 text-xs font-semibold border border-slate-200 transition-colors">
+            MEP &amp; Security Commissioning
+          </button>
+        </div>
+      </div>
+
+      <!-- Site Parameters & Modifiers Bar -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 mb-8 border border-slate-800 shadow-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+          <div>
+            <label for="region-multiplier" class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">1. City / Region Rate Factor</label>
+            <select id="region-multiplier" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 focus:outline-none focus:border-amber-500">
+              <option value="1.00" data-label="Mumbai / MMR &amp; Metro Tier-1 (1.00x)">Mumbai / MMR &amp; Metro Tier-1 (1.00x)</option>
+              <option value="0.92" data-label="Tier-2 City (Pune / Nashik / Ahmedabad) (0.92x)">Tier-2 City (Pune / Ahmedabad) (0.92x)</option>
+              <option value="1.12" data-label="Remote / Industrial MIDC Outstation (+12%)">Remote / Outstation Industrial (+12%)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="complexity-multiplier" class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">2. Site Type &amp; Working Hours</label>
+            <select id="complexity-multiplier" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 focus:outline-none focus:border-amber-500">
+              <option value="1.00" data-label="Standard Day Shift Execution (1.00x)">Standard Day Shift Execution (1.00x)</option>
+              <option value="1.10" data-label="Live Corporate Building / Night-Only (+10%)">Live Corporate / Night-Only Work (+10%)</option>
+              <option value="1.15" data-label="High-Rise (>50m) / Hazardous Plant (+15%)">High-Rise (&gt;50m) / Heavy Plant (+15%)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mobilization-rate" class="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">3. Mobilization &amp; EHS Overheads</label>
+            <select id="mobilization-rate" class="w-full rounded-xl bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 focus:outline-none focus:border-amber-500">
+              <option value="0.05">Standard Local Mobilization (5%)</option>
+              <option value="0.00">Waived / Client-Provided Logistics (0%)</option>
+              <option value="0.08">Heavy Crane / Outstation Transport (8%)</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between bg-slate-800/90 border border-slate-700 rounded-xl px-4 py-2.5">
+            <div>
+              <span class="block text-xs font-bold text-white">Include 18% GST</span>
+              <span class="text-[11px] text-slate-400">Toggle tax calculation</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="gst-toggle" checked class="sr-only peer" />
+              <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-600"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left 7 Columns: Quick-Add Catalog + Active Editable BOQ Line Items -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Quick-Add Accordion / Drawer for all 16 Services -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Add or Remove Services (16 Capabilities)</h3>
+                <p class="text-xs text-slate-500">Check services below to add editable BOQ rows to your estimate table.</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-semibold">
+                <button type="button" id="select-all-btn" class="text-amber-700 hover:text-amber-800 underline">Add All 16</button>
+                <span class="text-slate-300">|</span>
+                <button type="button" id="clear-all-btn" class="text-slate-500 hover:text-slate-800 underline">Reset All</button>
+              </div>
+            </div>
+
+            <!-- Category Tabs inside Estimator -->
+            <div class="mt-4 flex flex-wrap gap-1.5" id="estimator-cat-tabs">
+              <button type="button" data-ecat="interior" class="ecat-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Interior Installation (5)</button>
+              <button type="button" data-ecat="mep" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">MEP, AV &amp; Security (5)</button>
+              <button type="button" data-ecat="logistics" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">Cranes &amp; Ambulance (3)</button>
+              <button type="button" data-ecat="safety" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">Manpower &amp; EHS (3)</button>
+            </div>
+
+            <div id="quote-checkbox-container" class="mt-4 grid sm:grid-cols-2 gap-2.5">
+              <!-- Active category checkboxes rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Active BOQ Line Items Editor -->
+          <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg">Active Labour &amp; Service BOQ Line Items</h3>
+                <p class="text-xs text-slate-400">Adjust execution complexity tier, quantity, or labour/service rate (₹)</p>
+              </div>
+              <span id="boq-line-count" class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">0 Items</span>
+            </div>
+
+            <div id="boq-items-container" class="divide-y divide-slate-200">
+              <!-- Editable BOQ cards injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Client-Supplied Material & Site Readiness Checklist Note -->
+          <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-2 text-xs text-slate-700">
+            <div class="flex items-center gap-2 font-display font-bold text-sm text-amber-950">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Client-Supplied Material &amp; Site Readiness Checklist</span>
+            </div>
+            <ul class="grid sm:grid-cols-2 gap-x-4 gap-y-1.5 pl-5 list-disc text-slate-700">
+              <li><strong class="text-slate-900">Client Scope:</strong> Delivery of all primary materials &amp; hardware at site/floor level, free construction power/water, and clear work front.</li>
+              <li><strong class="text-slate-900">AegisCore Scope:</strong> Skilled installation crew, power tools, calibration/testing instruments, PPE, and PF/ESIC/EHS supervision.</li>
+              <li><strong class="text-slate-900">Consumables Note:</strong> Minor fixing fasteners, masking tape &amp; grouting tools included unless specialized structural sealants are specified.</li>
+              <li><strong class="text-slate-900">Rate Validity:</strong> Indicative Mumbai/MMR service benchmarks; firm work-order rates issued post site verification.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Live Cost Breakdown Panel & Formal Quote Submission -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+          
+          <!-- Live Financial Summary Card -->
+          <div id="printable-boq-area" class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-800">
+            <div class="flex items-start justify-between border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Client-Supplied Materials Model</span>
+                <h3 class="font-display font-extrabold text-xl text-white mt-0.5">Labour &amp; Service BOQ Estimate</h3>
+              </div>
+              <div class="text-right">
+                <span id="grand-total-lakhs" class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">₹0.00 Lakhs</span>
+              </div>
+            </div>
+
+            <!-- Grand Total Display -->
+            <div class="mt-5 p-4 rounded-xl bg-gradient-to-br from-slate-800 to-slate-800/60 border border-slate-700/80">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider" id="total-label-text">Total Service Estimate (Incl. 18% GST)</span>
+              </div>
+              <div class="mt-1 flex items-baseline gap-2">
+                <span id="grand-total-inr" class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400 tracking-tight">₹0</span>
+              </div>
+              <p id="active-modifiers-caption" class="text-[11px] text-slate-400 mt-1.5">Mumbai / MMR (1.00x) &bull; Standard Day Shift (1.00x)</p>
+            </div>
+
+            <!-- Category-Wise Cost Breakdown Bars -->
+            <div class="mt-6 space-y-3">
+              <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Vertical-Wise Service Cost Distribution</p>
+              
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Interior Installation Labour</span>
+                  <span id="cat-total-interior" class="font-semibold text-white">₹0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-interior" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">MEP, AV &amp; Security Commissioning</span>
+                  <span id="cat-total-mep" class="font-semibold text-white">₹0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-mep" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Tower Cranes, Rental &amp; Ambulance</span>
+                  <span id="cat-total-logistics" class="font-semibold text-white">₹0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-logistics" class="h-full bg-orange-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Manpower &amp; EHS Safety Deployment</span>
+                  <span id="cat-total-safety" class="font-semibold text-white">₹0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="bar-safety" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial Ledger Breakdown -->
+            <div class="mt-6 pt-4 border-t border-slate-800 space-y-2 text-sm">
+              <div class="flex justify-between text-slate-300">
+                <span>Base Labour &amp; Service Subtotal</span>
+                <span id="ledger-base-subtotal" class="font-medium text-white">₹0</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span>Region &amp; Site Condition Adj.</span>
+                <span id="ledger-multiplier-adj" class="font-medium text-slate-200">₹0</span>
+              </div>
+              <div class="flex justify-between text-slate-300">
+                <span id="ledger-mob-label">Mobilization &amp; Tooling Overheads (5%)</span>
+                <span id="ledger-mob-amount" class="font-medium text-white">₹0</span>
+              </div>
+              <div id="ledger-gst-row" class="flex justify-between text-slate-300">
+                <span>GST @ 18%</span>
+                <span id="ledger-gst-amount" class="font-medium text-amber-400">₹0</span>
+              </div>
+            </div>
+
+            <!-- Printable Scope Note (Visible in Print & Summary) -->
+            <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">Scope Basis:</strong> Pure Labour, Installation, Erection, Testing &amp; Commissioning Only. All primary materials supplied by Client at site/floor level.
+            </div>
+
+            <!-- Action Buttons: Print BOQ & Copy Itemized Estimate -->
+            <div class="no-print mt-5 grid grid-cols-2 gap-3">
+              <button type="button" id="print-boq-btn" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                </svg>
+                <span>Print Labour BOQ</span>
+              </button>
+              <button type="button" id="copy-estimate-btn" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span>Copy Service Quote</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Formal Site Survey & Quote Lock-In Form -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h4 class="font-display font-bold text-lg text-slate-900">Lock-In Estimate &amp; Request Site Survey</h4>
+            <p class="text-xs text-slate-600 mt-1 mb-4">Send your calculated BOQ directly to our estimation engineers for a formal quotation.</p>
+
+            <form id="quote-form" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="client-name" class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+                  <input type="text" id="client-name" required placeholder="e.g., Rajesh Sharma" class="w-full rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm px-3.5 py-2 focus:outline-none focus:border-amber-600" />
+                </div>
+                <div>
+                  <label for="client-company" class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization *</label>
+                  <input type="text" id="client-company" required placeholder="e.g., Apex Infra Pvt Ltd" class="w-full rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm px-3.5 py-2 focus:outline-none focus:border-amber-600" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="client-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile / WhatsApp *</label>
+                  <input type="tel" id="client-phone" required placeholder="+91 98200 XXXXX" class="w-full rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm px-3.5 py-2 focus:outline-none focus:border-amber-600" />
+                </div>
+                <div>
+                  <label for="client-email" class="block text-xs font-semibold text-slate-700 mb-1">Official Email *</label>
+                  <input type="email" id="client-email" required placeholder="projects@company.com" class="w-full rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm px-3.5 py-2 focus:outline-none focus:border-amber-600" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-notes" class="block text-xs font-semibold text-slate-700 mb-1">Site Location &amp; Target Start Date</label>
+                <input type="text" id="project-notes" placeholder="e.g., BKC Mumbai, mobilization within 15 days..." class="w-full rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm px-3.5 py-2 focus:outline-none focus:border-amber-600" />
+              </div>
+
+              <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md shadow-amber-600/20 transition-all flex items-center justify-center gap-2 text-sm">
+                <span>Submit BOQ Estimate for Formal Quote</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation Banner (Hidden until submission) -->
+            <div id="quote-confirmation" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-2.5">
+              <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-sm text-emerald-950">BOQ Estimate Registered — Ref #<span id="ref-number">AGC-2026</span></h4>
+                  <p id="confirmation-details" class="text-xs text-emerald-800 mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" id="copy-summary-btn" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors">
+                  Copy Full BOQ Receipt
+                </button>
+                <button type="button" id="new-quote-btn" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-xs font-semibold transition-colors">
+                  Edit / New Estimate
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EHS & Statutory Compliance Advantage Section -->
+  <section id="compliance" class="py-20 bg-slate-900 text-white arch-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">Audit-Ready Governance</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+            Why Principal Employers Trust One Unified &amp; Legally Compliant Partner
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            Managing fragmented interior vendors, crane operators, and labour suppliers creates severe statutory and safety liabilities. AegisCore embeds <strong class="text-white">ISO 45001:2018</strong> and <strong class="text-white">Indian Labour Code / DISH</strong> compliance into every mobilization.
+          </p>
+          <div class="pt-2">
+            <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">100% Principal Employer Indemnity</p>
+                <p class="text-xs text-slate-400 mt-0.5">Complete monthly ECR challans (EPF/ESIC), WC policy coverage, HIRA/JSA method statements, and Permit-to-Work (PTW) logs handed over with every bill.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <!-- Compliance Card 1 -->
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 space-y-3 hover:border-amber-500/50 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">DISH-Approved Crane TPI</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Every tower crane, mobile crane, hoist, and lifting tackle carries valid statutory load-test certificates from DISH-empanelled Competent Persons before site deployment.
+            </p>
+          </div>
+
+          <!-- Compliance Card 2 -->
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 space-y-3 hover:border-emerald-500/50 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">OSH Code &amp; BOCW Compliant Workforce</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Verified trade technicians, interior fitters, and helpers deployed with statutory minimum wages, EPF/ESIC registration, pre-employment medical fitness, and full PPE kits.
+            </p>
+          </div>
+
+          <!-- Compliance Card 3 -->
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 space-y-3 hover:border-sky-500/50 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">CEA Electrical &amp; Lightning Safety</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Lighting, CCTV, PA systems, and ESE lightning arrestors executed under licensed electrical supervisors with 30mA ELCB/RCCB protection and certified earth-pit resistance logs.
+            </p>
+          </div>
+
+          <!-- Compliance Card 4 -->
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-6 space-y-3 hover:border-rose-500/50 transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">24/7 Emergency Response Readiness</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Dedicated BLS/ALS site ambulances stationed on high-rise and industrial projects with trained emergency drivers, oxygen support, trauma kits, and hospital tie-up mapping.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Execution Sectors / Projects Showcase -->
+  <section id="projects" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider">Execution Footprint</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">Built for Complex Commercial &amp; High-Rise Environments</h2>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base max-w-md">
+          Delivering turnkey fit-outs, heavy lifting logistics, and statutory EHS staffing across Mumbai Metropolitan Region and industrial corridors.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Sector Card 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col">
+          <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10">
+              <svg class="w-36 h-36 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M3 21h18v-2H3v2zm6-4h12v-2H9v2zm-6-4h18v-2H3v2zm6-4h12V7H9v2zM3 3v2h18V3H3z"/></svg>
+            </div>
+            <span class="self-start px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">BKC &amp; Lower Parel, Mumbai</span>
+            <h3 class="font-display font-bold text-xl text-white relative z-10">Grade-A Corporate &amp; IT Workspace Fit-Outs</h3>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Complete interior transformation featuring frameless acoustic glass partitions, custom wooden acoustic wall panelling, architectural LED lighting, conference PA speakers, IP CCTV, and executive washrooms.
+            </p>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Glass &amp; Acoustics</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Lighting &amp; AV</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Fire Doors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sector Card 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col">
+          <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10">
+              <svg class="w-36 h-36 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.5 6.2 12 3l6.5 3.2L12 9.5zM2 17l10 5 10-5v-2l-10 5-10-5v2zm0-5l10 5 10-5v-2l-10 5-10-5v2z"/></svg>
+            </div>
+            <span class="self-start px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">Thane &amp; Navi Mumbai High-Rise</span>
+            <h3 class="font-display font-bold text-xl text-white relative z-10">Tower Crane Logistics &amp; Site EHS Command</h3>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">
+              End-to-end tower crane erection, internal climbing, and safe dismantling paired with mobile crane rentals, 24/7 site BLS ambulance standby, and NEBOSH-certified Safety Officers.
+            </p>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Tower Cranes</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">24/7 Ambulance</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">EHS Officers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sector Card 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow flex flex-col">
+          <div class="h-48 bg-gradient-to-br from-slate-800 to-slate-900 p-6 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10">
+              <svg class="w-36 h-36 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="self-start px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold">Taloja, Rabale &amp; Bhiwandi MIDC</span>
+            <h3 class="font-display font-bold text-xl text-white relative z-10">Industrial Plants, Warehouses &amp; Surge Protection</h3>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Heavy-duty epoxy/vitrified flooring, industrial protective coatings, ESE lightning arrestor &amp; earthing grids, perimeter IP surveillance, and PF/ESIC compliant technical manpower deployment.
+            </p>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-medium text-slate-700">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Lightning Arrestors</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Epoxy &amp; Tiles</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100">Skilled Manpower</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">AEGISCORE</span>
+              <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Infra &bull; Interiors &bull; EHS</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Integrated turnkey interior refurbishment, MEP &amp; surveillance systems, tower crane logistics, emergency ambulance rentals, and ISO 45001 statutory safety manpower solutions.
+          </p>
+          <div class="pt-2 space-y-2 text-sm">
+            <p class="flex items-start gap-2.5 text-slate-300">
+              <svg class="w-5 h-5 text-amber-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Plot 42, Sector 19D, Vashi, Navi Mumbai – 400705, Maharashtra, India</span>
+            </p>
+            <p class="flex items-center gap-2.5 text-slate-300">
+              <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>+91 (022) 2789-4410 / +91 98204-77190 (24/7 Crane &amp; Ambulance Desk)</span>
+            </p>
+            <p class="flex items-center gap-2.5 text-slate-300">
+              <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>projects@aegiscoreinfra.in &bull; ehs@aegiscoreinfra.in</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Vertical 1 & 2 Links -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Interior &amp; MEP Verticals</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Glass Fitting &amp; Structural Glazing</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Aluminium, uPVC, Fire &amp; Acoustic Doors/Windows</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Vitrified Tiles, Granite &amp; Epoxy Flooring</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Architectural Painting &amp; Acoustic Woodwork</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">LED Lighting, Sanitary Plumbing, PA Speakers &amp; CCTV</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">ESE Lightning Arrestor &amp; Earthing Systems</a></li>
+          </ul>
+        </div>
+
+        <!-- Vertical 3 & 4 Links -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Heavy Logistics &amp; EHS Safety</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Tower Crane Erection, Climbing &amp; Dismantling</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Mobile &amp; Crawler Crane Rental (TPI Certified)</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">24/7 Site BLS/ALS Ambulance Rental</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Skilled &amp; Unskilled Manpower Supply (PF/ESIC)</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">NEBOSH/IOSH Safety Officer &amp; Steward Deployment</a></li>
+            <li class="pt-2">
+              <a href="#quote-builder" class="inline-flex items-center gap-1.5 text-amber-400 font-semibold hover:text-amber-300">
+                <span>Open Interactive Quote Estimator</span>
+                <span>&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; 2026 AegisCore Infra &amp; Interiors Pvt. Ltd. All rights reserved. Mumbai, Maharashtra.</p>
+        <p>ISO 45001:2018 &bull; OSH Code &amp; BOCW Compliant &bull; DISH Certified Lifting Operations</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Banner for User Feedback (Replaces alert()) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white border border-amber-500/60 shadow-2xl rounded-xl px-4 py-3 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+      <span id="toast-message">Service updated in your quote scope.</span>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Master Catalog of all 16 Pure Labour, Installation, Erection, Testing, Commissioning & Fleet/EHS Services
+     * All rates are strictly Service-Only / Labour-Only in Indian Rupees (₹) — Client supplies primary materials.
+     */
+    const SERVICES_DATA = [
+      // Vertical 1: Interior & Architectural Installation Labour (5 Services)
+      {
+        id: 'glass-fitting',
+        category: 'interior',
+        categoryLabel: 'Interior Installation',
+        title: 'Toughened Glass & Partition Installation Only',
+        description: 'Precision installation, laser alignment, patch-fitting, spider hardware mounting, and silicone sealing for client-supplied toughened glass partitions, doors & facades.',
+        badge: 'Labour & Fixing Only',
+        unit: 'sq.ft',
+        defaultQty: 500,
+        stepQty: 50,
+        baseRate: 95,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm8-1v16M4 12h16" />`
+      },
+      {
+        id: 'doors-windows',
+        category: 'interior',
+        categoryLabel: 'Interior Installation',
+        title: 'Door & Window Frame Fixing & Hardware Mounting',
+        description: 'Plumb-and-level erection, grouting, EPDM gasket sealing, and mortise/panic-bar hardware installation for client-supplied aluminium, uPVC, wooden & fire-rated doors/windows.',
+        badge: 'Fixing & Commissioning',
+        unit: 'units',
+        defaultQty: 18,
+        stepQty: 2,
+        baseRate: 1450,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8a2 2 0 012 2v16H6V5a2 2 0 012-2zm6 9h.01" />`
+      },
+      {
+        id: 'tiles-flooring',
+        category: 'interior',
+        categoryLabel: 'Interior Installation',
+        title: 'Floor & Wall Tile Laying & Grouting',
+        description: 'Laser-levelled floor and dado wall tile laying, spacer alignment, adhesive bed spreading, and epoxy/cementitious grouting for client-supplied vitrified tiles and stone slabs.',
+        badge: 'Laying & Grouting Only',
+        unit: 'sq.ft',
+        defaultQty: 2500,
+        stepQty: 100,
+        baseRate: 48,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z" />`
+      },
+      {
+        id: 'paint-finishing',
+        category: 'interior',
+        categoryLabel: 'Interior Installation',
+        title: 'Surface Preparation & Painting Application',
+        description: 'Scraping, sanding, 2-coat wall putty levelling, primer coat, and roller/airless spray painting application using client-supplied emulsions, textures, or industrial coatings.',
+        badge: 'Application Labour Only',
+        unit: 'sq.ft',
+        defaultQty: 6000,
+        stepQty: 250,
+        baseRate: 18,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />`
+      },
+      {
+        id: 'acoustic-woodwork',
+        category: 'interior',
+        categoryLabel: 'Interior Installation',
+        title: 'Acoustic Woodwork & Baffle Installation',
+        description: 'GI/aluminium furring grid erection, mineral-wool infill placement, and precision carpentry fixing for client-supplied grooved wooden acoustic panels, ceiling baffles & partitions.',
+        badge: 'Carpentry & Acoustic Fix',
+        unit: 'sq.ft',
+        defaultQty: 650,
+        stepQty: 50,
+        baseRate: 140,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />`
+      },
+
+      // Vertical 2: MEP, AV, Security & Protection Commissioning (5 Services)
+      {
+        id: 'lighting-systems',
+        category: 'mep',
+        categoryLabel: 'MEP, AV & Security',
+        title: 'LED Lighting & Wiring Installation',
+        description: 'Conduit laying, circuit wire pulling, ceiling cut-out preparation, driver termination, and lux/load testing for client-supplied LED panels, linear profiles & high-bay fixtures.',
+        badge: 'Wiring & Fixing Only',
+        unit: 'points',
+        defaultQty: 65,
+        stepQty: 5,
+        baseRate: 220,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />`
+      },
+      {
+        id: 'sanitary-plumbing',
+        category: 'mep',
+        categoryLabel: 'MEP, AV & Security',
+        title: 'Sanitaryware & CP Fitting Installation',
+        description: 'Concealed cistern alignment, wall-hung WC/washbasin mounting, sensor faucet fixing, trap connections, and hydro-pressure leak testing for client-supplied sanitaryware.',
+        badge: 'Plumbing & Hydro-Test',
+        unit: 'points',
+        defaultQty: 14,
+        stepQty: 2,
+        baseRate: 1100,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v10m0 0c-3.314 0-6 2.239-6 5a3 3 0 006 0c0 2.761 2.686 5 6 5s6-2.239 6-5c0-2.761-2.686-5-6-5h-6z" />`
+      },
+      {
+        id: 'speakers-av',
+        category: 'mep',
+        categoryLabel: 'MEP, AV & Security',
+        title: 'Commercial Speaker & PA Cabling/Mounting',
+        description: 'Speaker cable routing, ceiling/wall bracket mounting, zone amplifier rack dressing, impedance balancing, and acoustic commissioning for client-supplied PA/AV speakers.',
+        badge: 'Cabling & Commissioning',
+        unit: 'units',
+        defaultQty: 16,
+        stepQty: 2,
+        baseRate: 850,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />`
+      },
+      {
+        id: 'cctv-surveillance',
+        category: 'mep',
+        categoryLabel: 'MEP, AV & Security',
+        title: 'CCTV Camera Mounting, Cabling & NVR Configuration',
+        description: 'Cat6/OFC structured cabling, junction box & camera bracket mounting, RJ45/fiber termination, PoE switch patching, and NVR/IP view configuration for client-supplied cameras.',
+        badge: 'Install & IP Config Only',
+        unit: 'cams',
+        defaultQty: 16,
+        stepQty: 2,
+        baseRate: 950,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />`
+      },
+      {
+        id: 'lightning-arrestor',
+        category: 'mep',
+        categoryLabel: 'MEP, AV & Security',
+        title: 'Lightning Arrestor Erection & Earthing Pit Termination',
+        description: 'Mast erection, ESE/Franklin air-terminal mounting, down-conductor clamping, earth-pit excavation/termination, and certified earth-resistance testing (IS/IEC 62305) for client kits.',
+        badge: 'Erection & Earth Testing',
+        unit: 'sets',
+        defaultQty: 2,
+        stepQty: 1,
+        baseRate: 14500,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />`
+      },
+
+      // Vertical 3: Heavy Lifting & Emergency Fleet (3 Services)
+      {
+        id: 'tower-crane',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: 'Tower Crane Installation & Dismantling',
+        description: 'Turnkey foundation anchor alignment, luffing/hammerhead tower crane erection, internal/external climbing, wall tie-in fixing, and safe high-rise dismantling by certified riggers.',
+        badge: 'DISH TPI Load Tested',
+        unit: 'jobs',
+        defaultQty: 1,
+        stepQty: 1,
+        baseRate: 325000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5l-7-2-7 2v16m14 0H5m7-18v18m0-14h7m-7 4h5" />`
+      },
+      {
+        id: 'crane-rental',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: 'Mobile & Crawler Crane Rental',
+        description: 'Telescopic mobile cranes and pick-and-carry hydra cranes on monthly wet-lease deployment with licensed operators, banksmen, and valid DISH Third-Party Inspection (TPI) certificates.',
+        badge: 'Certified Crew & TPI',
+        unit: 'months',
+        defaultQty: 2,
+        stepQty: 1,
+        baseRate: 145000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />`
+      },
+      {
+        id: 'ambulance-rental',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: '24/7 Site Ambulance Rental',
+        description: 'Dedicated BLS/ALS emergency ambulance stationed 24/7 at project sites or industrial plants with dual-shift trained drivers, oxygen cylinder, stretcher, and first-aid trauma kit.',
+        badge: '24/7 Site Standby',
+        unit: 'months',
+        defaultQty: 3,
+        stepQty: 1,
+        baseRate: 85000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />`
+      },
+
+      // Vertical 4: Manpower & EHS Safety Deployment (3 Services)
+      {
+        id: 'manpower-supply',
+        category: 'safety',
+        categoryLabel: 'Manpower & EHS',
+        title: 'Skilled & Unskilled Manpower Supply',
+        description: 'Verified carpenters, glass/aluminium fitters, electricians, plumbers, riggers, and site helpers deployed with 100% EPF, ESIC, WC insurance, medical fitness, and full PPE.',
+        badge: '100% PF/ESIC Compliant',
+        unit: 'head/mo',
+        defaultQty: 10,
+        stepQty: 1,
+        baseRate: 24000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />`
+      },
+      {
+        id: 'safety-personnel',
+        category: 'safety',
+        categoryLabel: 'Manpower & EHS',
+        title: 'Certified EHS Officer Deployment',
+        description: 'Full-time deployment of ADIS/PDIS, NEBOSH, and IOSH qualified Site Safety Officers and Lifting Supervisors for PTW control, toolbox talks, HIRA execution, and zero-harm governance.',
+        badge: 'NEBOSH / ADIS Certified',
+        unit: 'head/mo',
+        defaultQty: 2,
+        stepQty: 1,
+        baseRate: 48000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
+      },
+      {
+        id: 'safety-audit-tpi',
+        category: 'safety',
+        categoryLabel: 'Manpower & EHS',
+        title: 'Safety Audit & TPI Coordination',
+        description: 'IS 14489 statutory safety audits, ISO 45001 Legal Register setup, DISH Competent Person load-testing coordination for cranes/tackles, and earth-pit / ELCB compliance certification.',
+        badge: 'IS 14489 & DISH TPI',
+        unit: 'audits',
+        defaultQty: 1,
+        stepQty: 1,
+        baseRate: 35000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />`
+      }
+    ];
+
+    /**
+     * Execution Complexity / Finish Tiers (Client supplies material; tier reflects execution difficulty & shift timing)
+     */
+    const EXECUTION_TIERS = [
+      { name: 'Standard Execution (1.0x)', multiplier: 1.00 },
+      { name: 'Precision / High-Height Execution (1.18x)', multiplier: 1.18 },
+      { name: 'Fast-Track / Night-Shift Execution (1.35x)', multiplier: 1.35 }
+    ];
+
+    // State Management
+    let activeFilter = 'all';
+    let activeEstimatorCat = 'interior';
+
+    // Map<serviceId, { tierIndex: number, qty: number, customRate: number }>
+    const boqSelections = new Map();
+
+    // Initialize with a practical starter scope so users immediately see live calculations
+    function initDefaultSelections() {
+      boqSelections.clear();
+      ['glass-fitting', 'lighting-systems', 'safety-personnel'].forEach(id => {
+        const s = SERVICES_DATA.find(item => item.id === id);
+        if (s) {
+          boqSelections.set(id, {
+            tierIndex: 0,
+            qty: s.defaultQty,
+            customRate: s.baseRate
+          });
+        }
+      });
+    }
+
+    // DOM References
+    const servicesGrid = document.getElementById('services-grid');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const estimatorCatBtns = document.querySelectorAll('.ecat-btn');
+    const quoteCheckboxContainer = document.getElementById('quote-checkbox-container');
+    const boqItemsContainer = document.getElementById('boq-items-container');
+    const boqLineCount = document.getElementById('boq-line-count');
+    const navBadge = document.getElementById('nav-badge');
+    const toastNotification = document.getElementById('toast-notification');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimeout;
+
+    // Indian Rupee Formatter (e.g., ₹12,45,000)
+    const inrFormatter = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    });
+
+    function formatINR(amount) {
+      return inrFormatter.format(Math.round(amount || 0));
+    }
+
+    function formatLakhs(amount) {
+      const lakhs = (amount || 0) / 100000;
+      if (lakhs >= 100) {
+        return `₹${(lakhs / 100).toFixed(2)} Cr`;
+      }
+      return `₹${lakhs.toFixed(2)} Lakhs`;
+    }
+
+    /**
+     * Show non-blocking floating toast feedback
+     */
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastNotification.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastNotification.classList.add('translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+
+    /**
+     * Toggle a service ID in the BOQ Estimator and synchronize all UI views
+     */
+    function toggleServiceSelection(serviceId, notify = true) {
+      const service = SERVICES_DATA.find(s => s.id === serviceId);
+      if (!service) return;
+
+      if (boqSelections.has(serviceId)) {
+        boqSelections.delete(serviceId);
+        if (notify) showToast(`Removed "${service.title}" from BOQ estimator.`);
+      } else {
+        boqSelections.set(serviceId, {
+          tierIndex: 0,
+          qty: service.defaultQty,
+          customRate: service.baseRate
+        });
+        if (notify) showToast(`Added "${service.title}" to BOQ estimator.`);
+      }
+      refreshAllViews();
+    }
+
+    /**
+     * Load curated pure-service project presets for 1-click exploration
+     */
+    function applyPreset(presetType) {
+      boqSelections.clear();
+      let ids = [];
+      let label = '';
+
+      if (presetType === 'office') {
+        ids = ['glass-fitting', 'doors-windows', 'tiles-flooring', 'paint-finishing', 'acoustic-woodwork', 'lighting-systems', 'sanitary-plumbing', 'speakers-av', 'cctv-surveillance'];
+        label = 'Office Fit-Out Labour BOQ (Client-Supplied Materials)';
+      } else if (presetType === 'highrise') {
+        ids = ['tower-crane', 'crane-rental', 'ambulance-rental', 'manpower-supply', 'safety-personnel', 'safety-audit-tpi'];
+        label = 'High-Rise Crane, Fleet & EHS Package';
+      } else if (presetType === 'industrial') {
+        ids = ['lighting-systems', 'sanitary-plumbing', 'speakers-av', 'cctv-surveillance', 'lightning-arrestor', 'safety-audit-tpi'];
+        label = 'MEP, AV & Security Commissioning Package';
+      }
+
+      ids.forEach(id => {
+        const s = SERVICES_DATA.find(item => item.id === id);
+        if (s) {
+          boqSelections.set(id, {
+            tierIndex: 0,
+            qty: s.defaultQty,
+            customRate: s.baseRate
+          });
+        }
+      });
+
+      refreshAllViews();
+      showToast(`Loaded "${label}" preset into BOQ estimator.`);
+    }
+
+    /**
+     * Render Service Showcase Cards with Pure Labour / Service Rate & Toggle Button
+     */
+    function renderServiceCards() {
+      const filtered = activeFilter === 'all'
+        ? SERVICES_DATA
+        : SERVICES_DATA.filter(s => s.category === activeFilter);
+
+      servicesGrid.innerHTML = filtered.map(service => {
+        const isSelected = boqSelections.has(service.id);
+        return `
+          <div class="group bg-white rounded-2xl border ${isSelected ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-slate-200 hover:border-slate-300'} p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-900 text-amber-400 group-hover:bg-amber-600 group-hover:text-white'} flex items-center justify-center transition-colors shrink-0">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    ${service.icon}
+                  </svg>
+                </div>
+                <div class="text-right">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold tracking-wide">
+                    ${service.badge}
+                  </span>
+                  <p class="text-[11px] font-bold text-emerald-700 mt-1">Service Rate: ${formatINR(service.baseRate)} / ${service.unit}</p>
+                </div>
+              </div>
+
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 mb-1">${service.categoryLabel}</p>
+              <h3 class="font-display font-bold text-lg text-slate-900 leading-snug">${service.title}</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${service.description}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="toggleServiceSelection('${service.id}')"
+                class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
+                  isSelected
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white'
+                }"
+              >
+                ${
+                  isSelected
+                    ? `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Added to Labour BOQ</span>`
+                    : `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg><span>+ Add to Cost Estimator</span>`
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Render Quick-Add Checkboxes for the currently selected Estimator Vertical Tab
+     */
+    function renderEstimatorCheckboxes() {
+      const items = SERVICES_DATA.filter(s => s.category === activeEstimatorCat);
+      quoteCheckboxContainer.innerHTML = items.map(item => {
+        const checked = boqSelections.has(item.id);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-white border ${checked ? 'border-amber-500 bg-amber-50/40' : 'border-slate-200 hover:border-amber-400'} cursor-pointer transition-all select-none">
+            <input
+              type="checkbox"
+              value="${item.id}"
+              class="quote-service-checkbox mt-0.5 w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-slate-300"
+              ${checked ? 'checked' : ''}
+            />
+            <div class="min-w-0">
+              <span class="block text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${item.title}</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">Base Service Rate: ${formatINR(item.baseRate)} / ${item.unit}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.quote-service-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          toggleServiceSelection(e.target.value, false);
+        });
+      });
+    }
+
+    /**
+     * Render Active Editable BOQ Rows (Execution Complexity Tier, +/- Qty, Custom Rate, Line Total)
+     */
+    function renderBOQRows() {
+      const count = boqSelections.size;
+      boqLineCount.textContent = `${count} Item${count === 1 ? '' : 's'}`;
+
+      if (count > 0) {
+        navBadge.textContent = count;
+        navBadge.classList.remove('hidden');
+      } else {
+        navBadge.classList.add('hidden');
+      }
+
+      if (count === 0) {
+        boqItemsContainer.innerHTML = `
+          <div class="p-10 text-center space-y-3">
+            <p class="text-sm font-semibold text-slate-700">Your Labour &amp; Service BOQ Estimator is currently empty.</p>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Select services from the checkboxes above, click "+ Add to Cost Estimator" on any service card, or load a quick preset template.</p>
+          </div>
+        `;
+        return;
+      }
+
+      boqItemsContainer.innerHTML = Array.from(boqSelections.entries()).map(([id, state]) => {
+        const service = SERVICES_DATA.find(s => s.id === id);
+        if (!service) return '';
+        const lineTotal = (state.qty || 0) * (state.customRate || 0);
+
+        return `
+          <div class="p-4 sm:p-5 hover:bg-slate-50/80 transition-colors space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">${service.categoryLabel} &bull; Client-Supplied Material</span>
+                <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${service.title}</h4>
+              </div>
+              <button
+                type="button"
+                onclick="toggleServiceSelection('${service.id}', false)"
+                title="Remove from BOQ"
+                class="text-slate-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition-colors text-xs font-semibold flex items-center gap-1"
+              >
+                <span>Remove</span>
+                <span class="text-base leading-none">&times;</span>
+              </button>
+            </div>
+
+            <!-- Execution Complexity / Finish Tier Selector -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Execution Complexity &amp; Shift Tier</label>
+              <select
+                onchange="updateItemTier('${service.id}', this.value)"
+                class="w-full rounded-xl bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm px-3 py-2 focus:outline-none focus:border-amber-600"
+              >
+                ${EXECUTION_TIERS.map((tier, idx) => {
+                  const computedRate = Math.round(service.baseRate * tier.multiplier);
+                  return `
+                    <option value="${idx}" ${state.tierIndex === idx ? 'selected' : ''}>
+                      ${tier.name} — (${formatINR(computedRate)}/${service.unit})
+                    </option>
+                  `;
+                }).join('')}
+              </select>
+            </div>
+
+            <!-- Quantity, Unit Rate & Line Total Row -->
+            <div class="grid grid-cols-12 gap-3 items-end pt-1">
+              <!-- Quantity with +/- Stepper -->
+              <div class="col-span-6 sm:col-span-5">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Quantity (${service.unit})</label>
+                <div class="flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+                  <button
+                    type="button"
+                    onclick="stepItemQty('${service.id}', -${service.stepQty})"
+                    class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors"
+                  >&minus;</button>
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="${state.qty}"
+                    onchange="updateItemQty('${service.id}', this.value)"
+                    class="w-full text-center text-sm font-semibold text-slate-900 py-1.5 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onclick="stepItemQty('${service.id}', ${service.stepQty})"
+                    class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors"
+                  >+</button>
+                </div>
+              </div>
+
+              <!-- Editable Service / Labour Unit Rate -->
+              <div class="col-span-6 sm:col-span-4">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Service Rate (₹/${service.unit})</label>
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  value="${state.customRate}"
+                  onchange="updateItemRate('${service.id}', this.value)"
+                  class="w-full rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 px-3 py-2 focus:outline-none focus:border-amber-600"
+                />
+              </div>
+
+              <!-- Line Total -->
+              <div class="col-span-12 sm:col-span-3 text-right bg-slate-100 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
+                <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Line Total</span>
+                <span class="font-display font-bold text-sm sm:text-base text-slate-900">${formatINR(lineTotal)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * BOQ Item Mutation Helpers
+     */
+    function updateItemTier(serviceId, tierIdxStr) {
+      const service = SERVICES_DATA.find(s => s.id === serviceId);
+      const state = boqSelections.get(serviceId);
+      const idx = parseInt(tierIdxStr, 10);
+      if (service && state && EXECUTION_TIERS[idx]) {
+        state.tierIndex = idx;
+        state.customRate = Math.round(service.baseRate * EXECUTION_TIERS[idx].multiplier);
+        renderBOQRows();
+        recalculateTotals();
+      }
+    }
+
+    function stepItemQty(serviceId, delta) {
+      const state = boqSelections.get(serviceId);
+      if (state) {
+        state.qty = Math.max(0, (parseFloat(state.qty) || 0) + delta);
+        renderBOQRows();
+        recalculateTotals();
+      }
+    }
+
+    function updateItemQty(serviceId, valStr) {
+      const state = boqSelections.get(serviceId);
+      if (state) {
+        state.qty = Math.max(0, parseFloat(valStr) || 0);
+        renderBOQRows();
+        recalculateTotals();
+      }
+    }
+
+    function updateItemRate(serviceId, valStr) {
+      const state = boqSelections.get(serviceId);
+      if (state) {
+        state.customRate = Math.max(0, parseFloat(valStr) || 0);
+        renderBOQRows();
+        recalculateTotals();
+      }
+    }
+
+    /**
+     * Recalculate All Totals, Multipliers, Category Bars & Financial Ledger
+     */
+    function recalculateTotals() {
+      const regionSelect = document.getElementById('region-multiplier');
+      const complexitySelect = document.getElementById('complexity-multiplier');
+      const mobSelect = document.getElementById('mobilization-rate');
+      const gstToggle = document.getElementById('gst-toggle');
+
+      const regionMult = parseFloat(regionSelect.value) || 1.0;
+      const compMult = parseFloat(complexitySelect.value) || 1.0;
+      const mobPct = parseFloat(mobSelect.value) || 0;
+      const includeGst = gstToggle.checked;
+
+      const catTotals = {
+        interior: 0,
+        mep: 0,
+        logistics: 0,
+        safety: 0
+      };
+
+      let rawBaseSubtotal = 0;
+
+      boqSelections.forEach((state, id) => {
+        const service = SERVICES_DATA.find(s => s.id === id);
+        if (!service) return;
+        const lineAmt = (state.qty || 0) * (state.customRate || 0);
+        rawBaseSubtotal += lineAmt;
+        if (catTotals.hasOwnProperty(service.category)) {
+          catTotals[service.category] += lineAmt;
+        }
+      });
+
+      const combinedMult = regionMult * compMult;
+      const adjustedSubtotal = rawBaseSubtotal * combinedMult;
+      const multiplierDelta = adjustedSubtotal - rawBaseSubtotal;
+      const mobAmount = adjustedSubtotal * mobPct;
+      const preTaxTotal = adjustedSubtotal + mobAmount;
+      const gstAmount = includeGst ? preTaxTotal * 0.18 : 0;
+      const grandTotal = preTaxTotal + gstAmount;
+
+      // Update Grand Total Displays
+      document.getElementById('grand-total-inr').textContent = formatINR(grandTotal);
+      document.getElementById('grand-total-lakhs').textContent = formatLakhs(grandTotal);
+      document.getElementById('total-label-text').textContent = includeGst
+        ? 'Total Service Estimate (Incl. 18% GST)'
+        : 'Total Service Estimate (Excl. GST)';
+
+      const rLabel = regionSelect.options[regionSelect.selectedIndex].text.split('(')[0].trim();
+      const cLabel = complexitySelect.options[complexitySelect.selectedIndex].text.split('(')[0].trim();
+      document.getElementById('active-modifiers-caption').textContent = `${rLabel} (${regionMult.toFixed(2)}x) • ${cLabel} (${compMult.toFixed(2)}x)`;
+
+      // Update Category Distribution Bars (scaled by combined multiplier for accurate proportion)
+      const denom = adjustedSubtotal > 0 ? adjustedSubtotal : 1;
+      ['interior', 'mep', 'logistics', 'safety'].forEach(cat => {
+        const val = catTotals[cat] * combinedMult;
+        const pct = adjustedSubtotal > 0 ? Math.min(100, Math.round((val / denom) * 100)) : 0;
+        document.getElementById(`cat-total-${cat}`).textContent = formatINR(val);
+        document.getElementById(`bar-${cat}`).style.width = `${pct}%`;
+      });
+
+      // Update Financial Ledger
+      document.getElementById('ledger-base-subtotal').textContent = formatINR(rawBaseSubtotal);
+      document.getElementById('ledger-multiplier-adj').textContent = (multiplierDelta >= 0 ? '+' : '') + formatINR(multiplierDelta);
+      document.getElementById('ledger-mob-label').textContent = `Mobilization & Tooling Overheads (${Math.round(mobPct * 100)}%)`;
+      document.getElementById('ledger-mob-amount').textContent = formatINR(mobAmount);
+
+      const gstRow = document.getElementById('ledger-gst-row');
+      if (includeGst) {
+        gstRow.classList.remove('hidden');
+        document.getElementById('ledger-gst-amount').textContent = formatINR(gstAmount);
+      } else {
+        gstRow.classList.add('hidden');
+      }
+
+      return {
+        rawBaseSubtotal,
+        adjustedSubtotal,
+        mobAmount,
+        gstAmount,
+        grandTotal,
+        includeGst,
+        regionMult,
+        compMult
+      };
+    }
+
+    function refreshAllViews() {
+      renderServiceCards();
+      renderEstimatorCheckboxes();
+      renderBOQRows();
+      recalculateTotals();
+    }
+
+    /**
+     * Build Plain-Text Itemized BOQ Receipt for Clipboard / Email / WhatsApp
+     */
+    function buildBOQTextSummary(clientMeta = null) {
+      const totals = recalculateTotals();
+      const lines = [
+        'AEGISCORE INFRA & INTERIORS — LABOUR & SERVICE BOQ ESTIMATE',
+        'Scope Model: 100% Pure Labour, Installation, Erection, Testing & Commissioning (Client-Supplied Materials)',
+        '-----------------------------------------------------------------------'
+      ];
+
+      if (clientMeta) {
+        lines.push(`Reference ID : ${clientMeta.refId}`);
+        lines.push(`Client / Org : ${clientMeta.name} (${clientMeta.company})`);
+        lines.push(`Contact      : ${clientMeta.phone} | ${clientMeta.email}`);
+        if (clientMeta.notes) lines.push(`Site Details : ${clientMeta.notes}`);
+        lines.push('-----------------------------------------------------------------------');
+      }
+
+      if (boqSelections.size === 0) {
+        lines.push('No BOQ line items selected.');
+      } else {
+        let idx = 1;
+        boqSelections.forEach((state, id) => {
+          const s = SERVICES_DATA.find(item => item.id === id);
+          if (!s) return;
+          const tierName = EXECUTION_TIERS[state.tierIndex]?.name || 'Standard Execution';
+          const lineAmt = (state.qty || 0) * (state.customRate || 0);
+          lines.push(`${idx}. ${s.title} [${tierName}]`);
+          lines.push(`   Qty: ${state.qty} ${s.unit} x ${formatINR(state.customRate)}/${s.unit} = ${formatINR(lineAmt)}`);
+          idx++;
+        });
+      }
+
+      lines.push('-----------------------------------------------------------------------');
+      lines.push(`Base Labour & Service Subtotal : ${formatINR(totals.rawBaseSubtotal)}`);
+      lines.push(`Region/Site Adjusted Subtotal  : ${formatINR(totals.adjustedSubtotal)} (${(totals.regionMult * totals.compMult).toFixed(2)}x)`);
+      lines.push(`Mobilization & Tooling         : ${formatINR(totals.mobAmount)}`);
+      if (totals.includeGst) {
+        lines.push(`GST @ 18%                      : ${formatINR(totals.gstAmount)}`);
+      }
+      lines.push(`ESTIMATED GRAND TOTAL          : ${formatINR(totals.grandTotal)} (${formatLakhs(totals.grandTotal)})`);
+      lines.push('-----------------------------------------------------------------------');
+      lines.push('Note: Client supplies primary materials at floor level; AegisCore provides skilled crew, tools, testing & EHS compliance.');
+
+      return lines.join('\n');
+    }
+
+    /**
+     * Copy text using execCommand fallback for iFrame compatibility
+     */
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy automatically. Please use Print / Save PDF.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Filter Tab Listeners (Service Directory)
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => {
+          t.classList.remove('active', 'bg-slate-900', 'text-white', 'shadow-md');
+          t.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        tab.classList.add('active', 'bg-slate-900', 'text-white', 'shadow-md');
+        tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        activeFilter = tab.dataset.filter;
+        renderServiceCards();
+      });
+    });
+
+    // Estimator Category Tab Listeners
+    estimatorCatBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        estimatorCatBtns.forEach(b => {
+          b.classList.remove('active', 'bg-slate-900', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-slate-900', 'text-white');
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        activeEstimatorCat = btn.dataset.ecat;
+        renderEstimatorCheckboxes();
+      });
+    });
+
+    // Select All / Reset All Buttons
+    document.getElementById('select-all-btn').addEventListener('click', () => {
+      SERVICES_DATA.forEach(s => {
+        if (!boqSelections.has(s.id)) {
+          boqSelections.set(s.id, {
+            tierIndex: 0,
+            qty: s.defaultQty,
+            customRate: s.baseRate
+          });
+        }
+      });
+      refreshAllViews();
+      showToast('All 16 labour & deployment services added to BOQ.');
+    });
+
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      boqSelections.clear();
+      refreshAllViews();
+      showToast('BOQ estimator cleared.');
+    });
+
+    // Global Modifier Listeners
+    ['region-multiplier', 'complexity-multiplier', 'mobilization-rate', 'gst-toggle'].forEach(elId => {
+      document.getElementById(elId).addEventListener('change', recalculateTotals);
+    });
+
+    // Print & Copy BOQ Buttons
+    document.getElementById('print-boq-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('copy-estimate-btn').addEventListener('click', () => {
+      copyTextToClipboard(buildBOQTextSummary(), 'Itemized Labour & Service BOQ copied to clipboard.');
+    });
+
+    // Quote Form Submission Handler
+    let lastSubmittedReceipt = '';
+    const quoteForm = document.getElementById('quote-form');
+    const quoteConfirmation = document.getElementById('quote-confirmation');
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (boqSelections.size === 0) {
+        showToast('Please add at least one service item to your BOQ before submitting.');
+        return;
+      }
+
+      const name = document.getElementById('client-name').value.trim();
+      const company = document.getElementById('client-company').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const notes = document.getElementById('project-notes').value.trim();
+      const refId = 'AGC-SVC-' + Math.floor(100000 + Math.random() * 900000);
+      const totals = recalculateTotals();
+
+      lastSubmittedReceipt = buildBOQTextSummary({ refId, name, company, phone, email, notes });
+
+      document.getElementById('ref-number').textContent = refId;
+      document.getElementById('confirmation-details').textContent =
+        `Thank you, ${name} (${company}). Your Client-Supplied Material Labour & Service BOQ (${boqSelections.size} items, Total: ${formatINR(totals.grandTotal)}) has been logged for site verification. Our estimation team will contact ${phone} within 4 business hours.`;
+
+      quoteForm.classList.add('hidden');
+      quoteConfirmation.classList.remove('hidden');
+      showToast(`Service BOQ Estimate #${refId} registered.`);
+    });
+
+    document.getElementById('copy-summary-btn').addEventListener('click', () => {
+      copyTextToClipboard(lastSubmittedReceipt, 'Full BOQ estimate receipt copied to clipboard.');
+    });
+
+    document.getElementById('new-quote-btn').addEventListener('click', () => {
+      quoteConfirmation.classList.add('hidden');
+      quoteForm.classList.remove('hidden');
+    });
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize Application on Load
+    initDefaultSelections();
+    refreshAllViews();
+  </script>
+</body>
+</html>
