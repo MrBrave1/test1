@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-3 group">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-lg shadow-amber-600/20 group-hover:scale-105 transition-transform">
             <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -91,27 +91,28 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-          <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
-          <a href="#quote-builder" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
-            Cost Estimator (₹)
-            <span id="nav-badge" class="hidden px-2 py-0.5 text-xs font-bold bg-amber-600 text-white rounded-full">0</span>
+        <!-- Desktop Navigation Links (Multi-Page Switcher) -->
+        <nav class="hidden xl:flex items-center space-x-5 text-xs font-semibold text-slate-300">
+          <a href="index.html" class="text-amber-400 border-b-2 border-amber-500 pb-1 transition-colors flex items-center gap-1.5">
+            <span>Services &amp; BOQ (₹)</span>
+            <span id="nav-badge" class="hidden px-2 py-0.5 text-[11px] font-bold bg-amber-600 text-white rounded-full">0</span>
           </a>
-          <a href="#compliance" class="hover:text-amber-400 transition-colors">Safety &amp; Compliance</a>
-          <a href="#projects" class="hover:text-amber-400 transition-colors">Sectors</a>
-          <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+          <a href="about.html" class="hover:text-amber-400 transition-colors">About Us</a>
+          <a href="current-projects.html" class="hover:text-amber-400 transition-colors">Current Projects</a>
+          <a href="achieved-projects.html" class="hover:text-amber-400 transition-colors">Achieved Projects</a>
+          <a href="lessons-learned.html" class="hover:text-amber-400 transition-colors">Lessons Learned</a>
+          <a href="clients.html" class="hover:text-amber-400 transition-colors">Major Clients</a>
         </nav>
 
         <!-- Desktop CTA & Mobile Menu Button -->
         <div class="flex items-center gap-3">
-          <a href="#quote-builder" class="hidden sm:inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-amber-600/20">
+          <a href="#quote-builder" class="hidden sm:inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all shadow-md shadow-amber-600/20">
             <span>Estimate Cost (₹)</span>
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
-          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -120,15 +121,17 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
-      <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Services Directory (21)</a>
-      <a href="#quote-builder" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Live BOQ Cost Estimator (₹)</a>
-      <a href="#compliance" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Safety &amp; Statutory Compliance</a>
-      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Execution Sectors</a>
-      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Contact 24&times;7 Desk</a>
-      <div class="pt-2">
-        <a href="#quote-builder" class="block w-full text-center bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 rounded-xl">Calculate Project Cost Now</a>
+    <!-- Mobile / Tablet Multi-Page Dropdown Menu -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-1.5">
+      <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-slate-800 text-amber-400">Services &amp; Live BOQ Estimator (₹)</a>
+      <a href="about.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">About Us &amp; EHS Governance</a>
+      <a href="current-projects.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Current Ongoing Projects</a>
+      <a href="achieved-projects.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Achieved Projects &amp; Case Studies</a>
+      <a href="lessons-learned.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">EHS &amp; Engineering Lessons Learned</a>
+      <a href="clients.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Major Clients &amp; Sectors</a>
+      <div class="pt-2 border-t border-slate-800 flex flex-wrap gap-2">
+        <a href="#services" class="flex-1 text-center bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 rounded-xl">21 Services</a>
+        <a href="#quote-builder" class="flex-1 text-center bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold py-2.5 rounded-xl">Calculate BOQ</a>
       </div>
     </div>
   </header>
@@ -864,27 +867,27 @@
         </div>
 
         <!-- Vertical 1 & 2 Links -->
-        <div class="lg:col-span-4 space-y-3">
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Interior &amp; MEP Verticals</h4>
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Company &amp; Portfolio</h4>
           <ul class="space-y-2 text-sm text-slate-400">
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Glass Fitting &amp; Structural Glazing</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Aluminium, uPVC, Fire &amp; Acoustic Doors/Windows</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Vitrified Tiles, Granite &amp; Epoxy Flooring</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Architectural Painting &amp; Acoustic Woodwork</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">LED Lighting, Sanitary Plumbing, PA Speakers &amp; CCTV</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">ESE Lightning Arrestor &amp; Earthing Systems</a></li>
+            <li><a href="index.html" class="text-amber-400 font-semibold hover:text-amber-300 transition-colors">Services &amp; Live BOQ Estimator (₹)</a></li>
+            <li><a href="about.html" class="hover:text-amber-400 transition-colors">About Us &amp; Governance</a></li>
+            <li><a href="current-projects.html" class="hover:text-amber-400 transition-colors">Current Projects</a></li>
+            <li><a href="achieved-projects.html" class="hover:text-amber-400 transition-colors">Achieved Projects</a></li>
+            <li><a href="lessons-learned.html" class="hover:text-amber-400 transition-colors">Lessons Learned (EHS &amp; Tech)</a></li>
+            <li><a href="clients.html" class="hover:text-amber-400 transition-colors">Major Clients &amp; Approvals</a></li>
           </ul>
         </div>
 
         <!-- Vertical 3 & 4 Links -->
-        <div class="lg:col-span-4 space-y-3">
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Heavy Logistics &amp; EHS Safety</h4>
+        <div class="lg:col-span-5 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Execution Verticals &amp; Fleet</h4>
           <ul class="space-y-2 text-sm text-slate-400">
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Tower Crane Erection, Climbing &amp; Dismantling</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Mobile &amp; Crawler Crane Rental (TPI Certified)</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">24/7 Site BLS/ALS Ambulance Rental</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">Skilled &amp; Unskilled Manpower Supply (PF/ESIC)</a></li>
-            <li><a href="#services" class="hover:text-amber-400 transition-colors">NEBOSH/IOSH Safety Officer &amp; Steward Deployment</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Glass, Doors/Windows, Tiles, Painting &amp; Acoustic Woodwork</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">LED Lighting, Sanitaryware, PA Speakers, CCTV &amp; Lightning Arrestors</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">Tower Crane Erection/Dismantling &amp; Mobile Cranes (0–70 MT)</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">24/7 Site BLS/ALS Ambulance &amp; PF/ESIC Manpower Supply</a></li>
+            <li><a href="#services" class="hover:text-amber-400 transition-colors">NEBOSH/ADIS Safety Officers &amp; IS 14489 / DISH TPI Audits</a></li>
             <li class="pt-2">
               <a href="#quote-builder" class="inline-flex items-center gap-1.5 text-amber-400 font-semibold hover:text-amber-300">
                 <span>Open Interactive Quote Estimator</span>
