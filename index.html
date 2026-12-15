@@ -122,7 +122,7 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-6 space-y-2">
-      <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Services Directory (16)</a>
+      <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Services Directory (19)</a>
       <a href="#quote-builder" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Live BOQ Cost Estimator (₹)</a>
       <a href="#compliance" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Safety &amp; Statutory Compliance</a>
       <a href="#projects" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amber-400">Execution Sectors</a>
@@ -172,7 +172,7 @@
               </svg>
             </a>
             <a href="#services" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-7 py-4 rounded-xl transition-all text-base">
-              <span>Explore 16 Service Scopes</span>
+              <span>Explore 19 Service Scopes</span>
             </a>
           </div>
         </div>
@@ -262,7 +262,7 @@
       <!-- Interactive Category Filter Tabs -->
       <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="Service Verticals">
         <button data-filter="all" class="filter-tab active px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-900 text-white shadow-md">
-          All Services (16)
+          All Services (19)
         </button>
         <button data-filter="interior" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
           Interior Installation (5)
@@ -271,7 +271,7 @@
           MEP, AV &amp; Security (5)
         </button>
         <button data-filter="logistics" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
-          Cranes &amp; Ambulance (3)
+          Cranes &amp; Ambulance (6)
         </button>
         <button data-filter="safety" class="filter-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-amber-500">
           Manpower &amp; EHS (3)
@@ -359,15 +359,15 @@
         <!-- Left 7 Columns: Quick-Add Catalog + Active Editable BOQ Line Items -->
         <div class="lg:col-span-7 space-y-6">
           
-          <!-- Quick-Add Accordion / Drawer for all 16 Services -->
+          <!-- Quick-Add Accordion / Drawer for all 19 Services -->
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
               <div>
-                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Add or Remove Services (16 Capabilities)</h3>
+                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Add or Remove Services (19 Capabilities)</h3>
                 <p class="text-xs text-slate-500">Check services below to add editable BOQ rows to your estimate table.</p>
               </div>
               <div class="flex items-center gap-3 text-xs font-semibold">
-                <button type="button" id="select-all-btn" class="text-amber-700 hover:text-amber-800 underline">Add All 16</button>
+                <button type="button" id="select-all-btn" class="text-amber-700 hover:text-amber-800 underline">Add All 19</button>
                 <span class="text-slate-300">|</span>
                 <button type="button" id="clear-all-btn" class="text-slate-500 hover:text-slate-800 underline">Reset All</button>
               </div>
@@ -377,7 +377,7 @@
             <div class="mt-4 flex flex-wrap gap-1.5" id="estimator-cat-tabs">
               <button type="button" data-ecat="interior" class="ecat-btn active px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Interior Installation (5)</button>
               <button type="button" data-ecat="mep" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">MEP, AV &amp; Security (5)</button>
-              <button type="button" data-ecat="logistics" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">Cranes &amp; Ambulance (3)</button>
+              <button type="button" data-ecat="logistics" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">Cranes &amp; Ambulance (6)</button>
               <button type="button" data-ecat="safety" class="ecat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500">Manpower &amp; EHS (3)</button>
             </div>
 
@@ -858,7 +858,7 @@
   <!-- Application Logic -->
   <script>
     /**
-     * Master Catalog of all 16 Pure Labour, Installation, Erection, Testing, Commissioning & Fleet/EHS Services
+     * Master Catalog of all 19 Pure Labour, Installation, Erection, Testing, Commissioning & Fleet/EHS Services
      * All rates are strictly Service-Only / Labour-Only in Indian Rupees (₹) — Client supplies primary materials.
      */
     const SERVICES_DATA = [
@@ -883,7 +883,7 @@
         title: 'Door & Window Frame Fixing & Hardware Mounting',
         description: 'Plumb-and-level erection, grouting, EPDM gasket sealing, and mortise/panic-bar hardware installation for client-supplied aluminium, uPVC, wooden & fire-rated doors/windows.',
         badge: 'Fixing & Commissioning',
-        unit: 'units',
+        unit: 'unit',
         defaultQty: 18,
         stepQty: 2,
         baseRate: 1450,
@@ -937,7 +937,7 @@
         title: 'LED Lighting & Wiring Installation',
         description: 'Conduit laying, circuit wire pulling, ceiling cut-out preparation, driver termination, and lux/load testing for client-supplied LED panels, linear profiles & high-bay fixtures.',
         badge: 'Wiring & Fixing Only',
-        unit: 'points',
+        unit: 'unit',
         defaultQty: 65,
         stepQty: 5,
         baseRate: 220,
@@ -950,7 +950,7 @@
         title: 'Sanitaryware & CP Fitting Installation',
         description: 'Concealed cistern alignment, wall-hung WC/washbasin mounting, sensor faucet fixing, trap connections, and hydro-pressure leak testing for client-supplied sanitaryware.',
         badge: 'Plumbing & Hydro-Test',
-        unit: 'points',
+        unit: 'unit',
         defaultQty: 14,
         stepQty: 2,
         baseRate: 1100,
@@ -963,7 +963,7 @@
         title: 'Commercial Speaker & PA Cabling/Mounting',
         description: 'Speaker cable routing, ceiling/wall bracket mounting, zone amplifier rack dressing, impedance balancing, and acoustic commissioning for client-supplied PA/AV speakers.',
         badge: 'Cabling & Commissioning',
-        unit: 'units',
+        unit: 'unit',
         defaultQty: 16,
         stepQty: 2,
         baseRate: 850,
@@ -996,7 +996,7 @@
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />`
       },
 
-      // Vertical 3: Heavy Lifting & Emergency Fleet (3 Services)
+      // Vertical 3: Heavy Lifting & Emergency Fleet (6 Services — incl. 4 Mobile Crane Tonnage Models)
       {
         id: 'tower-crane',
         category: 'logistics',
@@ -1011,16 +1011,55 @@
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5l-7-2-7 2v16m14 0H5m7-18v18m0-14h7m-7 4h5" />`
       },
       {
-        id: 'crane-rental',
+        id: 'crane-rental-0-14mt',
         category: 'logistics',
         categoryLabel: 'Heavy Crane & Fleet',
-        title: 'Mobile & Crawler Crane Rental',
-        description: 'Telescopic mobile cranes and pick-and-carry hydra cranes on monthly wet-lease deployment with licensed operators, banksmen, and valid DISH Third-Party Inspection (TPI) certificates.',
-        badge: 'Certified Crew & TPI',
+        title: 'Mobile Crane Rental (0 – 14 MT Capacity)',
+        description: 'Pick-and-carry hydra / compact mobile crane (0–14 MT) on monthly wet-lease deployment with licensed operator, banksman, and valid DISH Third-Party Inspection (TPI) certificate.',
+        badge: '0–14 MT • TPI Certified',
         unit: 'months',
-        defaultQty: 2,
+        defaultQty: 1,
         stepQty: 1,
-        baseRate: 145000,
+        baseRate: 150000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />`
+      },
+      {
+        id: 'crane-rental-14-21mt',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: 'Mobile Crane Rental (14 – 21 MT Capacity)',
+        description: 'Heavy-duty pick-and-carry / farana mobile crane (14–21 MT) on monthly wet-lease deployment with licensed operator, signalman, SLI safety limiter, and valid DISH TPI certification.',
+        badge: '14–21 MT • TPI Certified',
+        unit: 'months',
+        defaultQty: 1,
+        stepQty: 1,
+        baseRate: 225000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />`
+      },
+      {
+        id: 'crane-rental-21-40mt',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: 'Mobile Crane Rental (21 – 40 MT Capacity)',
+        description: 'Truck-mounted / rough-terrain telescopic hydraulic crane (21–40 MT) on monthly wet-lease with certified operator, outrigger mats, rigger crew, and valid DISH TPI certificate.',
+        badge: '21–40 MT • TPI Certified',
+        unit: 'months',
+        defaultQty: 1,
+        stepQty: 1,
+        baseRate: 325000,
+        icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />`
+      },
+      {
+        id: 'crane-rental-40-70mt',
+        category: 'logistics',
+        categoryLabel: 'Heavy Crane & Fleet',
+        title: 'Mobile Crane Rental (40 – 70 MT Capacity)',
+        description: 'Heavy telescopic hydraulic mobile crane (40–70 MT) for structural steel, chiller & heavy plant erection on monthly wet-lease with senior operator, rigging supervisor & DISH TPI.',
+        badge: '40–70 MT • TPI Certified',
+        unit: 'months',
+        defaultQty: 1,
+        stepQty: 1,
+        baseRate: 500000,
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />`
       },
       {
@@ -1077,6 +1116,16 @@
         baseRate: 35000,
         icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />`
       }
+    ];
+
+    /**
+     * Mobile Crane Tonnage Models Quick-Switch Group
+     */
+    const MOBILE_CRANE_MODELS = [
+      { id: 'crane-rental-0-14mt', label: '0 – 14 MT Capacity', rate: 150000 },
+      { id: 'crane-rental-14-21mt', label: '14 – 21 MT Capacity', rate: 225000 },
+      { id: 'crane-rental-21-40mt', label: '21 – 40 MT Capacity', rate: 325000 },
+      { id: 'crane-rental-40-70mt', label: '40 – 70 MT Capacity', rate: 500000 }
     ];
 
     /**
@@ -1186,7 +1235,7 @@
         ids = ['glass-fitting', 'doors-windows', 'tiles-flooring', 'paint-finishing', 'acoustic-woodwork', 'lighting-systems', 'sanitary-plumbing', 'speakers-av', 'cctv-surveillance'];
         label = 'Office Fit-Out Labour BOQ (Client-Supplied Materials)';
       } else if (presetType === 'highrise') {
-        ids = ['tower-crane', 'crane-rental', 'ambulance-rental', 'manpower-supply', 'safety-personnel', 'safety-audit-tpi'];
+        ids = ['tower-crane', 'crane-rental-21-40mt', 'ambulance-rental', 'manpower-supply', 'safety-personnel', 'safety-audit-tpi'];
         label = 'High-Rise Crane, Fleet & EHS Package';
       } else if (presetType === 'industrial') {
         ids = ['lighting-systems', 'sanitary-plumbing', 'speakers-av', 'cctv-surveillance', 'lightning-arrestor', 'safety-audit-tpi'];
@@ -1320,6 +1369,7 @@
         const service = SERVICES_DATA.find(s => s.id === id);
         if (!service) return '';
         const lineTotal = (state.qty || 0) * (state.customRate || 0);
+        const isMobileCrane = MOBILE_CRANE_MODELS.some(m => m.id === service.id);
 
         return `
           <div class="p-4 sm:p-5 hover:bg-slate-50/80 transition-colors space-y-3.5">
@@ -1338,6 +1388,22 @@
                 <span class="text-base leading-none">&times;</span>
               </button>
             </div>
+
+            ${isMobileCrane ? `
+            <div>
+              <label class="block text-[11px] font-semibold text-amber-800 mb-1">Mobile Crane Tonnage Capacity Model</label>
+              <select
+                onchange="switchCraneModel('${service.id}', this.value)"
+                class="w-full rounded-xl bg-amber-50/60 border border-amber-300 text-slate-900 text-xs sm:text-sm font-semibold px-3 py-2 focus:outline-none focus:border-amber-600"
+              >
+                ${MOBILE_CRANE_MODELS.map(model => `
+                  <option value="${model.id}" ${model.id === service.id ? 'selected' : ''}>
+                    ${model.label} — (${formatINR(model.rate)}/month)
+                  </option>
+                `).join('')}
+              </select>
+            </div>
+            ` : ''}
 
             <!-- Execution Complexity / Finish Tier Selector -->
             <div>
@@ -1411,6 +1477,25 @@
     /**
      * BOQ Item Mutation Helpers
      */
+    function switchCraneModel(oldServiceId, newServiceId) {
+      if (oldServiceId === newServiceId) return;
+      const oldState = boqSelections.get(oldServiceId);
+      const newService = SERVICES_DATA.find(s => s.id === newServiceId);
+      if (!oldState || !newService) return;
+
+      const tierIdx = oldState.tierIndex || 0;
+      const newRate = Math.round(newService.baseRate * (EXECUTION_TIERS[tierIdx]?.multiplier || 1));
+
+      boqSelections.delete(oldServiceId);
+      boqSelections.set(newServiceId, {
+        tierIndex: tierIdx,
+        qty: oldState.qty || 1,
+        customRate: newRate
+      });
+      refreshAllViews();
+      showToast(`Switched crane model to "${newService.title}".`);
+    }
+
     function updateItemTier(serviceId, tierIdxStr) {
       const service = SERVICES_DATA.find(s => s.id === serviceId);
       const state = boqSelections.get(serviceId);
@@ -1651,7 +1736,7 @@
         }
       });
       refreshAllViews();
-      showToast('All 16 labour & deployment services added to BOQ.');
+      showToast('All 19 labour & deployment services added to BOQ.');
     });
 
     document.getElementById('clear-all-btn').addEventListener('click', () => {
